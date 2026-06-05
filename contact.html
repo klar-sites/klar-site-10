@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Contact The Reading Desk with responses, disagreements, recommendations, and collaboration ideas." />
+  <title>Contact · The Reading Desk</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-wide site-header__inner">
+      <a class="brand" href="index.html" aria-label="The Reading Desk home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        The Reading Desk
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="post.html">Post</a>
+        <a class="nav-link" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero py-20">
+      <div class="container-wide hero__grid">
+        <div class="hero__content">
+          <span class="badge badge-accent">Correspondence</span>
+          <h1 class="hero__title">Send a note worth reading.</h1>
+          <p class="hero__lead">The Reading Desk is built around the idea that attention improves when it becomes a conversation. Send responses, disagreements, reading recommendations, or collaboration ideas—especially the ones that begin with a detail you noticed.</p>
+          <div class="hero__meta">
+            <span>Thoughtful replies welcome</span>
+            <span>No pitches pretending to be praise</span>
+          </div>
+        </div>
+        <aside class="margin-note">
+          <p class="margin-note__kicker">Desk etiquette</p>
+          <p>Specificity travels further than volume. Tell us which sentence, claim, interface habit, or reading experience started the thought.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container contact-panel">
+        <div class="stack">
+          <span class="badge">Write back</span>
+          <h2>What should arrive at the desk?</h2>
+          <p class="text-lg leading-relaxed">We read every message with a human pace. If your note is about an essay, name the piece. If it is about a collaboration, describe the reader you want to serve. If it is a recommendation, send the line that convinced you.</p>
+
+          <div class="grid gap-4">
+            <div class="rail-card">
+              <strong>Best for</strong>
+              <p>Essay responses, smart objections, reading lists, interviews, and web projects that take prose seriously.</p>
+            </div>
+            <div class="rail-card">
+              <strong>Response rhythm</strong>
+              <p>Usually within a few days. Faster if the note is brief, specific, and clearly meant for this publication.</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="form card p-6" action="#" method="post">
+          <div class="field">
+            <label class="label" for="name">Name</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Ada Reader" required />
+          </div>
+
+          <div class="field">
+            <label class="label" for="email">Email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="reader@example.com" required />
+          </div>
+
+          <div class="field">
+            <label class="label" for="topic">What kind of note is this?</label>
+            <select class="select" id="topic" name="topic">
+              <option>Response to an essay</option>
+              <option>Reading recommendation</option>
+              <option>Collaboration idea</option>
+              <option>Question for the editor</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="message">Message</label>
+            <textarea class="textarea" id="message" name="message" placeholder="Start with the detail that stayed with you." required></textarea>
+          </div>
+
+          <div class="cluster justify-between">
+            <p class="font-sans text-sm text-muted-foreground">No automated newsletter opt-in. Just the note.</p>
+            <button class="btn btn-primary" type="submit">Send note</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="py-16 bg-muted">
+      <div class="container-wide grid lg:grid-cols-3 gap-8 lg:gap-12">
+        <article class="card">
+          <div class="card__header">
+            <span class="badge">For readers</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Respond to the argument.</h3>
+            <p>Tell us where a piece clarified something, missed something, or gave language to a habit you had not named yet.</p>
+          </div>
+          <div class="card__footer">
+            <a class="cta-link" href="post.html">Read the latest essay</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__header">
+            <span class="badge badge-accent">For editors</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Commission with a reader in mind.</h3>
+            <p>We are interested in essays and product work where typography, interface, and editorial judgment meet.</p>
+          </div>
+          <div class="card__footer">
+            <a class="cta-link" href="contact.html">Start a conversation</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__header">
+            <span class="badge">For recommenders</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Send what changed your pace.</h3>
+            <p>A book, essay, site, or archive belongs here when it made you slow down for reasons worth sharing.</p>
+          </div>
+          <div class="card__footer">
+            <a class="cta-link" href="index.html">Return to the desk</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="py-16">
+      <div class="container">
+        <div class="cta">
+          <span class="badge badge-accent">Before you go</span>
+          <h2 class="max-w-3xl">If the form feels too formal, start with one sentence.</h2>
+          <p class="max-w-measure">“The part I keep thinking about is…” is usually enough to open a good exchange. The rest can develop at human speed.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="post.html">Read first</a>
+            <a class="btn btn-outline" href="index.html">Visit home</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide site-footer__inner">
+      <div class="stack">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true"></span>
+          The Reading Desk
+        </a>
+        <p class="max-w-measure">A publication for readers who believe the web is still capable of depth, wit, and carefully made pages.</p>
+      </div>
+      <nav class="cluster justify-end" aria-label="Footer navigation">
+        <a class="footer-link" href="index.html">Home</a>
+        <a class="footer-link" href="post.html">Post</a>
+        <a class="footer-link" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

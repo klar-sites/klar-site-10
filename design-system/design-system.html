@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Reading Desk · Design System</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* Documentation chrome only — not part of the design system. Every rule is prefixed .ds-. */
+    .ds-page {
+      padding-block: var(--space-12);
+    }
+
+    .ds-block {
+      padding-block: var(--space-12);
+      border-bottom: var(--border-1) solid var(--border);
+    }
+
+    .ds-block:first-child {
+      padding-top: var(--space-8);
+    }
+
+    .ds-subhead {
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-4);
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: var(--font-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+    }
+
+    .ds-note {
+      max-width: var(--measure);
+      margin-top: var(--space-2);
+      font-size: var(--text-lg);
+      line-height: var(--leading-relaxed);
+    }
+
+    .ds-specimens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+      margin-top: var(--space-4);
+    }
+
+    .ds-specimens--grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      align-items: stretch;
+    }
+
+    .ds-specimens--stack {
+      display: grid;
+      gap: var(--space-8);
+      align-items: stretch;
+    }
+
+    .ds-sections {
+      padding: var(--space-4);
+      border: var(--border-1) dashed var(--border);
+      border-radius: var(--radius-xl);
+      background: color-mix(in srgb, var(--muted) 48%, transparent);
+    }
+
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .ds-swatch {
+      overflow: hidden;
+      border: var(--border-1) solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+    }
+
+    .ds-swatch__chip {
+      min-height: 5.5rem;
+      border-bottom: var(--border-1) solid var(--border);
+    }
+
+    .ds-swatch__meta {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+    }
+
+    .ds-type-row {
+      display: grid;
+      gap: var(--space-4);
+      padding-block: var(--space-4);
+      border-bottom: var(--border-1) solid var(--border);
+    }
+
+    .ds-type-row code,
+    .ds-scale code,
+    .ds-radius-row code,
+    .ds-shadow-row code {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--muted-foreground);
+    }
+
+    .ds-scale {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .ds-scale__row {
+      display: grid;
+      grid-template-columns: 5rem 1fr;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .ds-scale__bar {
+      height: var(--space-4);
+      border-radius: var(--radius-full);
+      background: var(--primary);
+    }
+
+    .ds-radius-row,
+    .ds-shadow-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .ds-radius-sample,
+    .ds-shadow-sample {
+      min-height: 6rem;
+      display: grid;
+      place-items: center;
+      border: var(--border-1) solid var(--border);
+      background: var(--card);
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      color: var(--muted-foreground);
+    }
+
+    .ds-showcase-hero {
+      padding-block: var(--space-20);
+      border-bottom: var(--border-1) solid var(--border);
+      background:
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 24%),
+        radial-gradient(circle at 16% 80%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 28%),
+        transparent;
+    }
+
+    .ds-showcase-hero__inner {
+      display: grid;
+      gap: var(--space-8);
+    }
+
+    .ds-showcase-hero__badge {
+      width: fit-content;
+    }
+
+    .ds-showcase-hero__title {
+      max-width: 11ch;
+      font-size: var(--text-5xl);
+      line-height: var(--leading-tight);
+    }
+
+    .ds-showcase-hero__lead {
+      max-width: var(--measure);
+      color: var(--foreground);
+      font-size: var(--text-xl);
+      line-height: var(--leading-relaxed);
+    }
+
+    .ds-showcase-hero__actions,
+    .ds-showcase-hero__stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    .ds-showcase-hero__stats {
+      padding-top: var(--space-6);
+      border-top: var(--border-1) solid var(--border);
+      font-family: var(--font-sans);
+      color: var(--muted-foreground);
+    }
+
+    .ds-showcase-hero__stats strong {
+      display: block;
+      color: var(--foreground);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      line-height: var(--leading-snug);
+    }
+
+    @media (min-width: 768px) {
+      .ds-type-row {
+        grid-template-columns: 14rem 1fr;
+        align-items: baseline;
+      }
+
+      .ds-showcase-hero__inner {
+        grid-template-columns: minmax(0, 1fr) 18rem;
+        align-items: end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container-wide site-header__inner">
+      <a class="brand" href="#top" aria-label="The Reading Desk design system">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Reading Desk DS
+      </a>
+      <nav class="site-nav" aria-label="Design system navigation">
+        <a class="nav-link" href="#foundations">Foundations</a>
+        <a class="nav-link" href="#components">Components</a>
+        <a class="nav-link" href="#sections">Sections</a>
+        <a class="nav-link" href="/index.html">Site</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="ds-showcase-hero" id="top">
+    <div class="container-wide ds-showcase-hero__inner">
+      <div class="stack">
+        <span class="badge badge-accent ds-showcase-hero__badge">The Reading Desk</span>
+        <h1 class="ds-showcase-hero__title">A design system for attentive reading.</h1>
+        <p class="ds-showcase-hero__lead">This system treats the browser like a working desk: a confident reading column, margin notes, restrained color, and interactions that behave like annotation rather than decoration.</p>
+        <div class="ds-showcase-hero__actions">
+          <a class="btn btn-primary btn-lg" href="#sections">Browse sections</a>
+          <a class="btn btn-outline btn-lg" href="/post.html">Read the sample post</a>
+        </div>
+      </div>
+      <aside class="margin-note">
+        <p class="margin-note__kicker">Concept rule</p>
+        <p>Every layout decision should help the reader locate, pace, or return to an idea.</p>
+      </aside>
+      <div class="ds-showcase-hero__stats col-span-full">
+        <div><strong>68ch</strong> reading measure</div>
+        <div><strong>3</strong> page patterns</div>
+        <div><strong>1</strong> expressive rhythm</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container-wide ds-page">
+    <section class="ds-block" id="foundations">
+      <h2>Foundations</h2>
+      <p class="ds-note">Tokens are deliberately few: warm paper, serious ink, one blue for orientation, one red for annotation, and a compact spacing scale that keeps pages rhythmic.</p>
+
+      <h3 class="ds-subhead">Colors</h3>
+      <div class="ds-swatches">
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-background"></div>
+          <div class="ds-swatch__meta"><strong>Background</strong><code>bg-background</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-foreground"></div>
+          <div class="ds-swatch__meta"><strong>Foreground</strong><code>bg-foreground</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-primary"></div>
+          <div class="ds-swatch__meta"><strong>Primary</strong><code>bg-primary</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-secondary"></div>
+          <div class="ds-swatch__meta"><strong>Secondary</strong><code>bg-secondary</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-muted"></div>
+          <div class="ds-swatch__meta"><strong>Muted</strong><code>bg-muted</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-accent"></div>
+          <div class="ds-swatch__meta"><strong>Accent</strong><code>bg-accent</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-card"></div>
+          <div class="ds-swatch__meta"><strong>Card</strong><code>bg-card</code></div>
+        </div>
+        <div class="ds-swatch">
+          <div class="ds-swatch__chip bg-destructive"></div>
+          <div class="ds-swatch__meta"><strong>Destructive</strong><code>bg-destructive</code></div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">Typography</h3>
+      <div class="ds-type-row">
+        <code>text-5xl / display</code>
+        <div class="text-5xl font-bold leading-tight tracking-tight">Reading rewards attention.</div>
+      </div>
+      <div class="ds-type-row">
+        <code>text-4xl / h1</code>
+        <div class="text-4xl font-bold leading-tight tracking-tight">A page can have a pulse.</div>
+      </div>
+      <div class="ds-type-row">
+        <code>text-3xl / h2</code>
+        <div class="text-3xl font-bold leading-snug tracking-tight">Margins create memory.</div>
+      </div>
+      <div class="ds-type-row">
+        <code>text-xl / lead</code>
+        <div class="text-xl font-normal leading-relaxed">Long-form reading feels better when the interface knows when to disappear and when to leave a mark.</div>
+      </div>
+      <div class="ds-type-row">
+        <code>text-sm / UI</code>
+        <div class="font-sans text-sm font-bold tracking-wider uppercase">Editorial navigation</div>
+      </div>
+
+      <h3 class="ds-subhead">Spacing</h3>
+      <div class="ds-scale">
+        <div class="ds-scale__row"><code>space-1</code><div class="ds-scale__bar" style="width: var(--space-1);"></div></div>
+        <div class="ds-scale__row"><code>space-2</code><div class="ds-scale__bar" style="width: var(--space-2);"></div></div>
+        <div class="ds-scale__row"><code>space-3</code><div class="ds-scale__bar" style="width: var(--space-3);"></div></div>
+        <div class="ds-scale__row"><code>space-4</code><div class="ds-scale__bar" style="width: var(--space-4);"></div></div>
+        <div class="ds-scale__row"><code>space-6</code><div class="ds-scale__bar" style="width: var(--space-6);"></div></div>
+        <div class="ds-scale__row"><code>space-8</code><div class="ds-scale__bar" style="width: var(--space-8);"></div></div>
+        <div class="ds-scale__row"><code>space-12</code><div class="ds-scale__bar" style="width: var(--space-12);"></div></div>
+        <div class="ds-scale__row"><code>space-16</code><div class="ds-scale__bar" style="width: var(--space-16);"></div></div>
+        <div class="ds-scale__row"><code>space-20</code><div class="ds-scale__bar" style="width: var(--space-20);"></div></div>
+      </div>
+
+      <h3 class="ds-subhead">Borders, radius, shadows</h3>
+      <div class="ds-radius-row">
+        <div class="ds-radius-sample rounded-none">none</div>
+        <div class="ds-radius-sample rounded-sm">small</div>
+        <div class="ds-radius-sample rounded-md">medium</div>
+        <div class="ds-radius-sample rounded-lg">large</div>
+        <div class="ds-radius-sample rounded-xl">x-large</div>
+        <div class="ds-radius-sample rounded-full">full</div>
+      </div>
+      <div class="ds-shadow-row">
+        <div class="ds-shadow-sample shadow-none">none</div>
+        <div class="ds-shadow-sample shadow-sm">small</div>
+        <div class="ds-shadow-sample shadow-md">medium</div>
+        <div class="ds-shadow-sample shadow-lg">large</div>
+      </div>
+
+      <h3 class="ds-subhead">Rich text</h3>
+      <article class="prose">
+        <h1>The article body is a room, not a chute.</h1>
+        <p>A good reading interface protects the paragraph. It lets a sentence extend, pause, and resolve without crowding it against chrome.</p>
+        <h2>Useful friction</h2>
+        <p>Links are visible, quotes have weight, and inline <code>code</code> remains quiet enough to stay inside the sentence.</p>
+        <blockquote>Design for readers who notice when the rhythm is wrong.</blockquote>
+        <h3>Editorial defaults</h3>
+        <ul>
+          <li>Keep the measure narrow enough for return sweeps.</li>
+          <li>Use color as orientation, not confetti.</li>
+          <li>Make every interruption earn its space.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="ds-block" id="components">
+      <h2>Component Library</h2>
+      <p class="ds-note">Components are named for their purpose and vary through utilities. Link-shaped variants come first so authors can insert navigational elements directly.</p>
+
+      <h3 class="ds-subhead">Buttons</h3>
+      <div class="ds-specimens" data-klar-ds-elements="buttons" data-klar-ds-label="Buttons">
+        <a class="btn btn-primary" href="#" data-klar-ds-label="Primary link">Primary link</a>
+        <button class="btn btn-primary" type="button" data-klar-ds-label="Primary button">Primary button</button>
+        <a class="btn btn-secondary" href="#" data-klar-ds-label="Secondary link">Secondary link</a>
+        <button class="btn btn-secondary" type="button" data-klar-ds-label="Secondary button">Secondary button</button>
+        <a class="btn btn-outline" href="#" data-klar-ds-label="Outline link">Outline link</a>
+        <button class="btn btn-outline" type="button" data-klar-ds-label="Outline button">Outline button</button>
+        <a class="btn btn-ghost" href="#" data-klar-ds-label="Ghost link">Ghost link</a>
+        <button class="btn btn-ghost" type="button" data-klar-ds-label="Ghost button">Ghost button</button>
+        <a class="btn btn-primary btn-lg" href="#" data-klar-ds-label="Large primary link">Large primary</a>
+        <button class="btn btn-primary btn-sm" type="button" data-klar-ds-label="Small primary button">Small</button>
+      </div>
+
+      <h3 class="ds-subhead">Navigation links</h3>
+      <div class="ds-specimens" data-klar-ds-elements="navigation" data-klar-ds-label="Navigation">
+        <a class="nav-link" href="#" data-klar-ds-label="Navigation link">Essays</a>
+        <a class="nav-link" href="#" aria-current="page" data-klar-ds-label="Current navigation link">Current</a>
+        <a class="cta-link" href="#" data-klar-ds-label="CTA link">Continue reading</a>
+        <a class="footer-link" href="#" data-klar-ds-label="Footer link">Archive</a>
+      </div>
+
+      <h3 class="ds-subhead">Badges and tags</h3>
+      <div class="ds-specimens" data-klar-ds-elements="badges" data-klar-ds-label="Badges and tags">
+        <span class="badge" data-klar-ds-label="Primary badge">Reading note</span>
+        <span class="badge badge-accent" data-klar-ds-label="Accent badge">New essay</span>
+        <span class="tag" data-klar-ds-label="Tag">Craft</span>
+      </div>
+
+      <h3 class="ds-subhead">Cards</h3>
+      <div class="ds-specimens ds-specimens--grid" data-klar-ds-elements="cards" data-klar-ds-label="Cards">
+        <article class="card" data-klar-ds-label="Editorial card">
+          <div class="card__header">
+            <span class="badge">Filed</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">The paragraph as interface</h3>
+            <p>How measure, contrast, and marginalia can turn a post into a place worth staying.</p>
+          </div>
+          <div class="card__footer">
+            <a class="cta-link" href="#">Read essay</a>
+          </div>
+        </article>
+        <aside class="margin-note" data-klar-ds-label="Margin note">
+          <p class="margin-note__kicker">Desk note</p>
+          <p>Use this for annotations, editorial framing, and compact calls to attention.</p>
+        </aside>
+        <blockquote class="quote-panel" data-klar-ds-label="Quote panel">
+          <p>“The best interface is often the one that understands pace.”</p>
+          <cite>Editor’s notebook</cite>
+        </blockquote>
+      </div>
+
+      <h3 class="ds-subhead">Post cards</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="post-cards" data-klar-ds-label="Post cards">
+        <a class="post-card" href="#" data-klar-ds-label="Post card">
+          <span class="post-card__meta">Essay · 9 min read</span>
+          <h3 class="post-card__title">Against the endless scroll</h3>
+          <p class="post-card__excerpt">A case for pages that let readers understand where they are, what they have passed, and why the next idea matters.</p>
+        </a>
+      </div>
+
+      <h3 class="ds-subhead">Forms</h3>
+      <div class="ds-specimens ds-specimens--grid" data-klar-ds-elements="forms" data-klar-ds-label="Forms">
+        <div class="field" data-klar-ds-label="Text field">
+          <label class="label" for="ds-name">Name</label>
+          <input class="input" id="ds-name" name="name" type="text" placeholder="Ada Reader" />
+        </div>
+        <div class="field" data-klar-ds-label="Select field">
+          <label class="label" for="ds-topic">Topic</label>
+          <select class="select" id="ds-topic" name="topic">
+            <option>Essay response</option>
+            <option>Collaboration</option>
+          </select>
+        </div>
+        <div class="field" data-klar-ds-label="Textarea field">
+          <label class="label" for="ds-message">Message</label>
+          <textarea class="textarea" id="ds-message" name="message" placeholder="What did the essay make you notice?"></textarea>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">Container</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="containers" data-klar-ds-label="Container">
+        <div class="container p-4 border rounded-lg bg-card" data-klar-ds-label="Default">A measured default container for article-led layouts.</div>
+        <div class="container-narrow p-4 border rounded-lg bg-card" data-klar-ds-label="Narrow">A narrow reading container for prose and forms.</div>
+        <div class="container-wide p-4 border rounded-lg bg-card" data-klar-ds-label="Wide">A wide container for index pages and sectional composition.</div>
+      </div>
+
+      <h3 class="ds-subhead">Grid</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="grids" data-klar-ds-label="Grid">
+        <div class="grid grid-cols-2 gap-4" data-klar-ds-label="2 columns">
+          <div class="card__body bg-card border rounded-lg">Column one</div>
+          <div class="card__body bg-card border rounded-lg">Column two</div>
+        </div>
+        <div class="grid grid-cols-3 gap-4" data-klar-ds-label="3 columns">
+          <div class="card__body bg-card border rounded-lg">One</div>
+          <div class="card__body bg-card border rounded-lg">Two</div>
+          <div class="card__body bg-card border rounded-lg">Three</div>
+        </div>
+      </div>
+
+      <h3 class="ds-subhead">Container and Grid</h3>
+      <div class="ds-specimens ds-specimens--stack" data-klar-ds-elements="containers-and-grids" data-klar-ds-label="Container and Grid">
+        <div class="container grid grid-cols-2 gap-4" data-klar-ds-label="Default · 2 cols">
+          <div class="card__body bg-card border rounded-lg">Reading list</div>
+          <div class="card__body bg-card border rounded-lg">Desk note</div>
+        </div>
+        <div class="container grid grid-cols-3 gap-4" data-klar-ds-label="Default · 3 cols">
+          <div class="card__body bg-card border rounded-lg">Essay</div>
+          <div class="card__body bg-card border rounded-lg">Review</div>
+          <div class="card__body bg-card border rounded-lg">Letter</div>
+        </div>
+        <div class="container-narrow grid grid-cols-2 gap-4" data-klar-ds-label="Narrow · 2 cols">
+          <div class="card__body bg-card border rounded-lg">Prompt</div>
+          <div class="card__body bg-card border rounded-lg">Reply</div>
+        </div>
+        <div class="container-narrow grid grid-cols-3 gap-4" data-klar-ds-label="Narrow · 3 cols">
+          <div class="card__body bg-card border rounded-lg">One</div>
+          <div class="card__body bg-card border rounded-lg">Two</div>
+          <div class="card__body bg-card border rounded-lg">Three</div>
+        </div>
+        <div class="container-wide grid grid-cols-2 gap-4" data-klar-ds-label="Wide · 2 cols">
+          <div class="card__body bg-card border rounded-lg">Feature</div>
+          <div class="card__body bg-card border rounded-lg">Archive</div>
+        </div>
+        <div class="container-wide grid grid-cols-3 gap-4" data-klar-ds-label="Wide · 3 cols">
+          <div class="card__body bg-card border rounded-lg">Long read</div>
+          <div class="card__body bg-card border rounded-lg">Notebook</div>
+          <div class="card__body bg-card border rounded-lg">Conversation</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-block" id="sections">
+      <h2>Sections</h2>
+      <p class="ds-note">These are the template-ready blocks available to authors. Each block is self-contained and uses real editorial content.</p>
+      <div class="ds-specimens ds-specimens--stack ds-sections" data-klar-ds-elements="Sections" data-klar-ds-label="Sections">
+        <header class="site-header" data-klar-ds-label="Header">
+          <div class="container-wide site-header__inner">
+            <a class="brand" href="index.html">
+              <span class="brand-mark" aria-hidden="true"></span>
+              The Reading Desk
+            </a>
+            <nav class="site-nav" aria-label="Primary navigation">
+              <a class="nav-link" href="index.html">Home</a>
+              <a class="nav-link" href="post.html">Post</a>
+              <a class="nav-link" href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+              <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+              <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero py-20" data-klar-ds-label="Hero">
+          <div class="container-wide hero__grid">
+            <div class="hero__content">
+              <span class="badge badge-accent">Independent web reading</span>
+              <h1 class="hero__title">For people who still read with the lights on.</h1>
+              <p class="hero__lead">Essays about attention, interfaces, language, and the stubborn pleasure of following a thought all the way through.</p>
+              <div class="cluster">
+                <a class="btn btn-primary btn-lg" href="post.html">Read the latest essay</a>
+                <a class="btn btn-outline btn-lg" href="contact.html">Write back</a>
+              </div>
+            </div>
+            <aside class="margin-note">
+              <p class="margin-note__kicker">Today’s note</p>
+              <p>The web can still feel handmade when its pace is set by paragraphs instead of feeds.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="py-16" data-klar-ds-label="Text content">
+          <div class="container-narrow prose">
+            <h1>Reading is a physical act, even on glass.</h1>
+            <p>The eye travels, returns, loses its place, and finds it again. A humane web page accepts that movement instead of pretending every visitor is a conversion event.</p>
+            <h2>What this publication values</h2>
+            <p>We publish essays that reward a second pass: pieces about interface culture, language, digital patience, and the small design decisions that change how a sentence lands.</p>
+            <blockquote>Attention is not a metric. It is a relationship between reader, text, and time.</blockquote>
+            <h3>Editorial habits</h3>
+            <ul>
+              <li>We keep paragraphs generous and navigation close.</li>
+              <li>We use annotations to orient, never to shout.</li>
+              <li>We prefer strong opinions to optimized blandness.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="py-16" data-klar-ds-label="Post grid">
+          <div class="container-wide">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+              <div>
+                <span class="badge">Recent essays</span>
+                <h2 class="mt-4">Pieces with a pulse.</h2>
+              </div>
+              <a class="cta-link" href="post.html">Start with the newest</a>
+            </div>
+            <div class="post-strip">
+              <a class="post-card" href="post.html">
+                <span class="post-card__meta">Essay · 9 min read</span>
+                <h3 class="post-card__title">The paragraph as interface</h3>
+                <p class="post-card__excerpt">A field guide to measure, marginalia, and the subtle cues that make online reading feel intentional.</p>
+              </a>
+              <a class="post-card" href="post.html">
+                <span class="post-card__meta">Notebook · 6 min read</span>
+                <h3 class="post-card__title">Against the endless scroll</h3>
+                <p class="post-card__excerpt">Why a reader deserves edges, arrivals, and the quiet certainty of knowing where they are.</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-16" data-klar-ds-label="Newsletter CTA">
+          <div class="container">
+            <div class="cta">
+              <span class="badge badge-accent">Letters from the desk</span>
+              <h2 class="max-w-3xl">One considered note when there is something worth saying.</h2>
+              <p class="max-w-measure">No growth hacks, no daily churn. Just essays, reading notes, and occasional questions for people who treat the web as a place to think.</p>
+              <form class="cluster" action="#" method="post">
+                <label class="sr-only" for="section-email">Email address</label>
+                <input class="input max-w-xl" id="section-email" name="email" type="email" placeholder="reader@example.com" />
+                <button class="btn btn-primary" type="submit">Subscribe</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="py-16" data-klar-ds-label="Contact">
+          <div class="container contact-panel">
+            <div class="stack">
+              <span class="badge">Correspondence</span>
+              <h2>Send a thoughtful note.</h2>
+              <p class="text-lg leading-relaxed">Responses, disagreements, reading recommendations, and collaboration ideas are welcome. The best messages start with what you noticed.</p>
+            </div>
+            <form class="form card p-6" action="#" method="post">
+              <div class="field">
+                <label class="label" for="section-contact-name">Name</label>
+                <input class="input" id="section-contact-name" name="name" type="text" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label class="label" for="section-contact-email">Email</label>
+                <input class="input" id="section-contact-email" name="email" type="email" autocomplete="email" />
+              </div>
+              <div class="field">
+                <label class="label" for="section-contact-message">Message</label>
+                <textarea class="textarea" id="section-contact-message" name="message"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Send note</button>
+            </form>
+          </div>
+        </section>
+
+        <footer class="site-footer" data-klar-ds-label="Footer">
+          <div class="container-wide site-footer__inner">
+            <div class="stack">
+              <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>The Reading Desk</a>
+              <p class="max-w-measure">A publication for readers who believe the web is still capable of depth, wit, and carefully made pages.</p>
+            </div>
+            <nav class="cluster justify-end" aria-label="Footer navigation">
+              <a class="footer-link" href="index.html">Home</a>
+              <a class="footer-link" href="post.html">Post</a>
+              <a class="footer-link" href="contact.html">Contact</a>
+            </nav>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide site-footer__inner">
+      <p class="font-sans text-sm text-muted-foreground">Design system for The Reading Desk.</p>
+      <nav class="cluster justify-end" aria-label="Design system footer">
+        <a class="footer-link" href="#top">Top</a>
+        <a class="footer-link" href="/index.html">Website</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Foundation utility manifest for the Klar editor.
+       Every value references a class that exists in style.css. -->
+  <script type="application/json" data-klar-ds>
+    {
+      "classes": {
+        "Background color": [
+          { "label": "Page", "value": "bg-background" },
+          { "label": "Foreground", "value": "bg-foreground" },
+          { "label": "Brand", "value": "bg-primary" },
+          { "label": "Secondary", "value": "bg-secondary" },
+          { "label": "Muted", "value": "bg-muted" },
+          { "label": "Accent", "value": "bg-accent" },
+          { "label": "Card surface", "value": "bg-card" },
+          { "label": "Destructive", "value": "bg-destructive" },
+          { "label": "Transparent", "value": "bg-transparent" }
+        ],
+        "Text color": [
+          { "label": "Body", "value": "text-foreground" },
+          { "label": "On foreground", "value": "text-background" },
+          { "label": "Primary", "value": "text-primary" },
+          { "label": "On brand", "value": "text-primary-foreground" },
+          { "label": "On secondary", "value": "text-secondary-foreground" },
+          { "label": "Muted", "value": "text-muted-foreground" },
+          { "label": "Accent", "value": "text-accent" },
+          { "label": "On accent", "value": "text-accent-foreground" },
+          { "label": "Destructive", "value": "text-destructive" },
+          { "label": "White", "value": "text-white" },
+          { "label": "Black", "value": "text-black" }
+        ],
+        "Border": [
+          { "label": "All none", "value": "border-0" },
+          { "label": "All small", "value": "border" },
+          { "label": "All medium", "value": "border-2" },
+          { "label": "All large", "value": "border-4" },
+          { "label": "Top small", "value": "border-t" },
+          { "label": "Right small", "value": "border-r" },
+          { "label": "Bottom small", "value": "border-b" },
+          { "label": "Left small", "value": "border-l" }
+        ],
+        "Border color": [
+          { "label": "Muted", "value": "border-muted" },
+          { "label": "Foreground", "value": "border-foreground" },
+          { "label": "Primary", "value": "border-primary" },
+          { "label": "Accent", "value": "border-accent" },
+          { "label": "Transparent", "value": "border-transparent" }
+        ],
+        "Font family": [
+          { "label": "Sans", "value": "font-sans" },
+          { "label": "Serif", "value": "font-serif" },
+          { "label": "Mono", "value": "font-mono" }
+        ],
+        "Font size": [
+          { "label": "XS", "value": "text-xs" },
+          { "label": "Small", "value": "text-sm" },
+          { "label": "Base", "value": "text-base" },
+          { "label": "Large", "value": "text-lg" },
+          { "label": "XL", "value": "text-xl" },
+          { "label": "2XL", "value": "text-2xl" },
+          { "label": "3XL", "value": "text-3xl" },
+          { "label": "4XL", "value": "text-4xl" },
+          { "label": "5XL", "value": "text-5xl" },
+          { "label": "4XL", "value": "md:text-4xl" },
+          { "label": "5XL", "value": "md:text-5xl" },
+          { "label": "5XL", "value": "lg:text-5xl" }
+        ],
+        "Font weight": [
+          { "label": "Normal", "value": "font-normal" },
+          { "label": "Medium", "value": "font-medium" },
+          { "label": "Semibold", "value": "font-semibold" },
+          { "label": "Bold", "value": "font-bold" }
+        ],
+        "Line height": [
+          { "label": "Tight", "value": "leading-tight" },
+          { "label": "Snug", "value": "leading-snug" },
+          { "label": "Normal", "value": "leading-normal" },
+          { "label": "Relaxed", "value": "leading-relaxed" }
+        ],
+        "Letter spacing": [
+          { "label": "Tight", "value": "tracking-tight" },
+          { "label": "Normal", "value": "tracking-normal" },
+          { "label": "Wide", "value": "tracking-wide" },
+          { "label": "Wider", "value": "tracking-wider" }
+        ],
+        "Text": [
+          { "label": "Align left", "value": "text-left" },
+          { "label": "Align center", "value": "text-center" },
+          { "label": "Align right", "value": "text-right" },
+          { "label": "Uppercase", "value": "uppercase" },
+          { "label": "Italic", "value": "italic" },
+          { "label": "Underline", "value": "underline" },
+          { "label": "No underline", "value": "no-underline" },
+          { "label": "Truncate", "value": "truncate" },
+          { "label": "Align left", "value": "md:text-left" }
+        ],
+        "Typography": [
+          { "label": "Display", "value": "text-5xl font-bold tracking-tight leading-tight" },
+          { "label": "Heading 1", "value": "text-4xl font-bold tracking-tight leading-tight" },
+          { "label": "Heading 2", "value": "text-3xl font-bold tracking-tight leading-snug" },
+          { "label": "Heading 3", "value": "text-2xl font-semibold leading-snug" },
+          { "label": "Heading 4", "value": "text-xl font-semibold leading-snug" },
+          { "label": "Lead", "value": "text-xl font-normal leading-relaxed" },
+          { "label": "Body", "value": "text-base font-normal leading-normal" },
+          { "label": "Small", "value": "text-sm font-normal leading-normal" },
+          { "label": "Meta", "value": "text-xs font-bold uppercase tracking-wider" }
+        ],
+        "Display": [
+          { "label": "Block", "value": "block" },
+          { "label": "Inline block", "value": "inline-block" },
+          { "label": "Inline", "value": "inline" },
+          { "label": "Flex", "value": "flex" },
+          { "label": "Inline flex", "value": "inline-flex" },
+          { "label": "Grid", "value": "grid" },
+          { "label": "Hidden", "value": "hidden" },
+          { "label": "Block", "value": "md:block" },
+          { "label": "Flex", "value": "md:flex" },
+          { "label": "Grid", "value": "md:grid" },
+          { "label": "Hidden", "value": "md:hidden" },
+          { "label": "Block", "value": "lg:block" },
+          { "label": "Flex", "value": "lg:flex" },
+          { "label": "Grid", "value": "lg:grid" },
+          { "label": "Hidden", "value": "lg:hidden" }
+        ],
+        "Flexbox": [
+          { "label": "Row", "value": "flex-row" },
+          { "label": "Column", "value": "flex-col" },
+          { "label": "Wrap", "value": "flex-wrap" },
+          { "label": "Flex 1", "value": "flex-1" },
+          { "label": "No shrink", "value": "flex-shrink-0" },
+          { "label": "Items start", "value": "items-start" },
+          { "label": "Items center", "value": "items-center" },
+          { "label": "Items end", "value": "items-end" },
+          { "label": "Items stretch", "value": "items-stretch" },
+          { "label": "Justify start", "value": "justify-start" },
+          { "label": "Justify center", "value": "justify-center" },
+          { "label": "Justify between", "value": "justify-between" },
+          { "label": "Justify end", "value": "justify-end" },
+          { "label": "Row", "value": "md:flex-row" },
+          { "label": "Items end", "value": "md:items-end" }
+        ],
+        "Grid columns": [
+          { "label": "1 column", "value": "grid-cols-1" },
+          { "label": "2 columns", "value": "grid-cols-2" },
+          { "label": "3 columns", "value": "grid-cols-3" },
+          { "label": "Span 1", "value": "col-span-1" },
+          { "label": "Span 2", "value": "col-span-2" },
+          { "label": "Span full", "value": "col-span-full" },
+          { "label": "2 columns", "value": "md:grid-cols-2" },
+          { "label": "3 columns", "value": "md:grid-cols-3" },
+          { "label": "Span 2", "value": "md:col-span-2" },
+          { "label": "2 columns", "value": "lg:grid-cols-2" },
+          { "label": "3 columns", "value": "lg:grid-cols-3" },
+          { "label": "Span 2", "value": "lg:col-span-2" }
+        ],
+        "Gap": [
+          { "label": "3XS", "value": "gap-1" },
+          { "label": "2XS", "value": "gap-2" },
+          { "label": "XS", "value": "gap-3" },
+          { "label": "Small", "value": "gap-4" },
+          { "label": "Medium", "value": "gap-6" },
+          { "label": "Large", "value": "gap-8" },
+          { "label": "XL", "value": "gap-12" },
+          { "label": "Large", "value": "md:gap-8" },
+          { "label": "XL", "value": "md:gap-12" },
+          { "label": "XL", "value": "lg:gap-12" }
+        ],
+        "Margin": [
+          { "label": "All none", "value": "m-0" },
+          { "label": "All small", "value": "m-4" },
+          { "label": "All medium", "value": "m-6" },
+          { "label": "All large", "value": "m-8" },
+          { "label": "All XL", "value": "m-12" },
+          { "label": "Center horizontal", "value": "mx-auto" },
+          { "label": "Horizontal none", "value": "mx-0" },
+          { "label": "Horizontal small", "value": "mx-4" },
+          { "label": "Horizontal medium", "value": "mx-6" },
+          { "label": "Horizontal large", "value": "mx-8" },
+          { "label": "Horizontal XL", "value": "mx-12" },
+          { "label": "Vertical none", "value": "my-0" },
+          { "label": "Vertical small", "value": "my-4" },
+          { "label": "Vertical large", "value": "my-8" },
+          { "label": "Vertical XL", "value": "my-12" },
+          { "label": "Vertical 2XL", "value": "my-16" },
+          { "label": "Top none", "value": "mt-0" },
+          { "label": "Top 2XS", "value": "mt-2" },
+          { "label": "Top small", "value": "mt-4" },
+          { "label": "Top medium", "value": "mt-6" },
+          { "label": "Top large", "value": "mt-8" },
+          { "label": "Top XL", "value": "mt-12" },
+          { "label": "Top 2XL", "value": "mt-16" },
+          { "label": "Right none", "value": "mr-0" },
+          { "label": "Right small", "value": "mr-4" },
+          { "label": "Right medium", "value": "mr-6" },
+          { "label": "Right large", "value": "mr-8" },
+          { "label": "Right XL", "value": "mr-12" },
+          { "label": "Bottom none", "value": "mb-0" },
+          { "label": "Bottom 2XS", "value": "mb-2" },
+          { "label": "Bottom small", "value": "mb-4" },
+          { "label": "Bottom medium", "value": "mb-6" },
+          { "label": "Bottom large", "value": "mb-8" },
+          { "label": "Bottom XL", "value": "mb-12" },
+          { "label": "Bottom 2XL", "value": "mb-16" },
+          { "label": "Left none", "value": "ml-0" },
+          { "label": "Left small", "value": "ml-4" },
+          { "label": "Left medium", "value": "ml-6" },
+          { "label": "Left large", "value": "ml-8" },
+          { "label": "Left XL", "value": "ml-12" }
+        ],
+        "Padding": [
+          { "label": "All none", "value": "p-0" },
+          { "label": "All 2XS", "value": "p-2" },
+          { "label": "All small", "value": "p-4" },
+          { "label": "All medium", "value": "p-6" },
+          { "label": "All large", "value": "p-8" },
+          { "label": "All XL", "value": "p-12" },
+          { "label": "Horizontal none", "value": "px-0" },
+          { "label": "Horizontal small", "value": "px-4" },
+          { "label": "Horizontal medium", "value": "px-6" },
+          { "label": "Horizontal large", "value": "px-8" },
+          { "label": "Horizontal XL", "value": "px-12" },
+          { "label": "Vertical none", "value": "py-0" },
+          { "label": "Vertical small", "value": "py-4" },
+          { "label": "Vertical large", "value": "py-8" },
+          { "label": "Vertical XL", "value": "py-12" },
+          { "label": "Vertical 2XL", "value": "py-16" },
+          { "label": "Vertical 3XL", "value": "py-20" },
+          { "label": "Top none", "value": "pt-0" },
+          { "label": "Top small", "value": "pt-4" },
+          { "label": "Top large", "value": "pt-8" },
+          { "label": "Top XL", "value": "pt-12" },
+          { "label": "Top 2XL", "value": "pt-16" },
+          { "label": "Right none", "value": "pr-0" },
+          { "label": "Right small", "value": "pr-4" },
+          { "label": "Right medium", "value": "pr-6" },
+          { "label": "Right large", "value": "pr-8" },
+          { "label": "Right XL", "value": "pr-12" },
+          { "label": "Bottom none", "value": "pb-0" },
+          { "label": "Bottom small", "value": "pb-4" },
+          { "label": "Bottom large", "value": "pb-8" },
+          { "label": "Bottom XL", "value": "pb-12" },
+          { "label": "Bottom 2XL", "value": "pb-16" },
+          { "label": "Left none", "value": "pl-0" },
+          { "label": "Left small", "value": "pl-4" },
+          { "label": "Left medium", "value": "pl-6" },
+          { "label": "Left large", "value": "pl-8" },
+          { "label": "Left XL", "value": "pl-12" },
+          { "label": "Vertical 2XL", "value": "md:py-16" },
+          { "label": "Vertical 3XL", "value": "md:py-20" },
+          { "label": "Vertical 3XL", "value": "lg:py-20" }
+        ],
+        "Sizing": [
+          { "label": "Width full", "value": "w-full" },
+          { "label": "Width 8", "value": "w-8" },
+          { "label": "Width 12", "value": "w-12" },
+          { "label": "Height full", "value": "h-full" },
+          { "label": "Height 8", "value": "h-8" },
+          { "label": "Height 12", "value": "h-12" },
+          { "label": "Header height", "value": "h-header" },
+          { "label": "Min height screen", "value": "min-h-screen" },
+          { "label": "Max width XL", "value": "max-w-xl" },
+          { "label": "Max width 2XL", "value": "max-w-2xl" },
+          { "label": "Max width 3XL", "value": "max-w-3xl" },
+          { "label": "Max width 4XL", "value": "max-w-4xl" },
+          { "label": "Max width 6XL", "value": "max-w-6xl" },
+          { "label": "Max width measure", "value": "max-w-measure" }
+        ],
+        "Radius": [
+          { "label": "None", "value": "rounded-none" },
+          { "label": "Small", "value": "rounded-sm" },
+          { "label": "Medium", "value": "rounded-md" },
+          { "label": "Large", "value": "rounded-lg" },
+          { "label": "XL", "value": "rounded-xl" },
+          { "label": "Full", "value": "rounded-full" }
+        ],
+        "Shadows": [
+          { "label": "None", "value": "shadow-none" },
+          { "label": "Small", "value": "shadow-sm" },
+          { "label": "Medium", "value": "shadow-md" },
+          { "label": "Large", "value": "shadow-lg" }
+        ],
+        "Position": [
+          { "label": "Relative", "value": "relative" },
+          { "label": "Absolute", "value": "absolute" },
+          { "label": "Sticky", "value": "sticky" },
+          { "label": "Fixed", "value": "fixed" },
+          { "label": "Inset 0", "value": "inset-0" },
+          { "label": "Top 0", "value": "top-0" },
+          { "label": "Right 0", "value": "right-0" },
+          { "label": "Bottom 0", "value": "bottom-0" },
+          { "label": "Left 0", "value": "left-0" },
+          { "label": "Header layer", "value": "z-header" }
+        ],
+        "Object fit & aspect": [
+          { "label": "Object cover", "value": "object-cover" },
+          { "label": "Aspect square", "value": "aspect-square" },
+          { "label": "Aspect video", "value": "aspect-video" }
+        ],
+        "Effects": [
+          { "label": "Overflow hidden", "value": "overflow-hidden" },
+          { "label": "Transition", "value": "transition" },
+          { "label": "Cursor pointer", "value": "cursor-pointer" },
+          { "label": "Screen-reader only", "value": "sr-only" }
+        ],
+        "Rich text": [
+          { "label": "Prose", "value": "prose" }
+        ],
+        "Container": [
+          { "label": "Default", "value": "container" },
+          { "label": "Narrow", "value": "container-narrow" },
+          { "label": "Wide", "value": "container-wide" }
+        ],
+        "Grid": [
+          { "label": "2 columns", "value": "grid grid-cols-2" },
+          { "label": "3 columns", "value": "grid grid-cols-3" }
+        ],
+        "Container and Grid": [
+          { "label": "Default · 2 cols", "value": "container grid grid-cols-2" },
+          { "label": "Default · 3 cols", "value": "container grid grid-cols-3" },
+          { "label": "Narrow · 2 cols", "value": "container-narrow grid grid-cols-2" },
+          { "label": "Narrow · 3 cols", "value": "container-narrow grid grid-cols-3" },
+          { "label": "Wide · 2 cols", "value": "container-wide grid grid-cols-2" },
+          { "label": "Wide · 3 cols", "value": "container-wide grid grid-cols-3" }
+        ]
+      }
+    }
+  </script>
+
+  <script>
+    const root = document.documentElement;
+    const applyTheme = () => {
+      const saved = localStorage.getItem("reading-desk-theme");
+      if (saved === "dark") root.classList.add("dark");
+      if (saved === "light") root.classList.remove("dark");
+    };
+
+    applyTheme();
+
+    document.querySelectorAll('[aria-label="Toggle theme"]').forEach((button) => {
+      button.addEventListener("click", () => {
+        root.classList.toggle("dark");
+        localStorage.setItem("reading-desk-theme", root.classList.contains("dark") ? "dark" : "light");
+      });
+    });
+
+    document.querySelectorAll('[aria-label="Toggle navigation"]').forEach((button) => {
+      button.addEventListener("click", () => {
+        const nav = button.closest(".site-header")?.querySelector(".site-nav");
+        if (!nav) return;
+        const open = nav.getAttribute("data-open") === "true";
+        nav.setAttribute("data-open", String(!open));
+        button.setAttribute("aria-expanded", String(!open));
+      });
+    });
+  </script>
+</body>
+</html>
